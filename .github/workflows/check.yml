@@ -1,0 +1,19 @@
+name: check
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  # main 보호 규칙이 이 이름(check)으로 결과를 찾는다. 바꾸면 규칙도 함께 바꿔야 한다.
+  check:
+    # 클라우드 세션과 같은 Ubuntu 버전
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # 태그는 나중에 다른 코드로 바뀔 수 있어서 커밋으로 고정한다.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash scripts/check.sh
